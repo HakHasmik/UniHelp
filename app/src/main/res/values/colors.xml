@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="green">#197a10</color>
+    <color name="light_green">#6ec767</color>
+    <color name="yellow">#FAFFBA</color>
+    <color name="gray">#808080</color>
+    <color name="light_gray">#F2F0EF</color>
+    <color name="red">#FF0000</color>
+    <color name="it">#2196F3</color>
+    <color name="finance">#FFC107</color>
+    <color name="engineering">#FFEA00</color>
+    <color name="science">#9C27B0</color>
+    <color name="marketing">#FF6D00</color>
+    <color name="law">#E62A2A</color>
+    <color name="arts">#FF0066</color>
+    <color name="light_blue">#E3F2FD</color>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- State: SELECTED (Checked) - Shows the Heart Icon -->
+    <item android:state_selected="true">
+        <layer-list>
+            <!-- (Optional) Translucent dark background for consistency -->
+            <item android:drawable="@drawable/check_button_background" android:alpha="0.3" />
+            <!-- The actual liked heart icon -->
+            <item android:drawable="@drawable/liked_filled"
+                android:gravity="center"
+                android:padding="4dp"/>
+        </layer-list>
+    </item>
+
+    <!-- State: DEFAULT (Unchecked) - Shows the Dark Round Square -->
+    <item>
+        <layer-list>
+            <!-- The background you just created in Step 1 -->
+            <item android:drawable="@drawable/check_button_background" />
+        </layer-list>
+    </item>
+</selector>

@@ -1,0 +1,131 @@
+<resources>
+    <string name="app_name">UniHelp</string>
+    <string name="login">Login</string>
+    <string name="signup">Sign Up</string>
+    <string name="username">Username....</string>
+    <string name="email">Email....</string>
+    <string name="password">Password....</string>
+    <string name="repeat_password">Repeat password....</string>
+    <string name="forgot"><u>Forgot password?</u></string>
+    <string name="create_account_underline"><u>Create an account</u></string>
+    <string name="create_account">Create an account</string>
+    <string name="continue_as"><u>Continue as a guest</u></string>
+    <string name="unihelp_description">UniHelp is your personal navigator in the world of education. We help teenagers discover their career path, choose the right university, and decide between studying at home or abroad. Turn your uncertainty into an exciting journey of discovery!</string>
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <string name="desc_it">Software engineering and Artificial Intelligence are the driving forces of the modern world. In this field, you will build innovative systems that solve complex global challenges. You can pursue careers such as Software Developer, Data Scientist, or Cyber Security Expert, focusing on creating the digital infrastructure of the future.</string>
+
+    <string name="desc_medicine">Medicine is a noble path that combines advanced scientific knowledge with deep human compassion. Your work will directly impact human health and the longevity of society. Potential career paths include Surgeon, Medical Researcher, or Biotechnologist, where your expertise will be dedicated to saving and improving lives.</string>
+
+    <string name="desc_science">The world needs curious researchers who are not afraid to explore the unknown. From physics to biology, your analytical mind is the key to future discoveries. You could become a Research Scientist, Laboratory Director, or Academic Professor, contributing to the global body of knowledge.</string>
+
+    <string name="desc_finance">Finance is about having a strategic vision and managing global resources with high precision. You will lead organizations to financial success through data analysis and market intuition. Your future roles could include Financial Analyst, Investment Banker, or Chief Executive Officer, handling the economic heart of business.</string>
+
+    <string name="desc_education">Education is the foundation of every other profession in society. As a mentor, you will inspire, guide, and shape the minds of the next generation of leaders. You may work as a Teacher, Education Consultant, or Corporate Trainer, playing a vital role in human development and knowledge sharing.</string>
+
+    <string name="desc_engineering">Engineers turn imagination into reality, designing everything from smart cities to advanced spacecraft. If you enjoy solving technical puzzles and building complex structures, this is your true calling. Career paths include Civil Engineer, Robotics Expert, and Aerospace Designer, focusing on physical innovation.</string>
+
+    <string name="desc_arts">Creativity is one of the most valuable tools in the digital age. Your unique perspective and talent can define global brands, media, and culture. You can realize your potential as a Graphic Designer, Creative Director, or Digital Illustrator, using art to communicate powerful messages.</string>
+
+    <string name="desc_marketing">Marketing combines social psychology and business strategy to influence global trends and consumer behavior. It is a dynamic field for those who love communication and data-driven results. Career paths include Brand Manager, Digital Marketer, and Public Relations Specialist, connecting products with people.</string>
+
+    <string name="desc_law">Law provides the essential framework for justice and order in our society. This career requires a sharp analytical mind, strong communication skills, and firm ethical values. You can become a Lawyer, Legal Advisor, or Policy Analyst, ensuring that rules are followed and rights are protected.</string>
+    <string-array name="forum_categories">
+        <item>Choose category</item>
+        <item>Technology &amp; IT</item>
+        <item>Healthcare &amp; Medicine</item>
+        <item>Science &amp; Research</item>
+        <item>Business &amp; Finance</item>
+        <item>Education &amp; Training</item>
+        <item>Engineering</item>
+        <item>Design &amp; Arts</item>
+        <item>Sales &amp; Marketing</item>
+        <item>Law &amp; Gov</item>
+    </string-array>
+    <string-array name="countries_array">
+        <item>Choose country</item>
+        <item>Afghanistan</item>
+        <item>Albania</item>
+        <item>Algeria</item>
+        <item>Andorra</item>
+        <item>Angola</item>
+        <item>Argentina</item>
+        <item>Armenia</item>
+        <item>Australia</item>
+        <item>Austria</item>
+        <item>Belarus</item>
+        <item>Belgium</item>
+        <item>Brazil</item>
+        <item>Bulgaria</item>
+        <item>Canada</item>
+        <item>Chile</item>
+        <item>China</item>
+        <item>Colombia</item>
+        <item>Croatia</item>
+        <item>Cyprus</item>
+        <item>Czech Republic</item>
+        <item>Denmark</item>
+        <item>Egypt</item>
+        <item>Estonia</item>
+        <item>Finland</item>
+        <item>France</item>
+        <item>Georgia</item>
+        <item>Germany</item>
+        <item>Greece</item>
+        <item>Hungary</item>
+        <item>Iceland</item>
+        <item>India</item>
+        <item>Indonesia</item>
+        <item>Iran</item>
+        <item>Iraq</item>
+        <item>Ireland</item>
+        <item>Israel</item>
+        <item>Italy</item>
+        <item>Japan</item>
+        <item>Jordan</item>
+        <item>Kazakhstan</item>
+        <item>Korea, South</item>
+        <item>Kuwait</item>
+        <item>Kyrgyzstan</item>
+        <item>Latvia</item>
+        <item>Lebanon</item>
+        <item>Lithuania</item>
+        <item>Luxembourg</item>
+        <item>Mexico</item>
+        <item>Moldova</item>
+        <item>Monaco</item>
+        <item>Montenegro</item>
+        <item>Morocco</item>
+        <item>Netherlands</item>
+        <item>New Zealand</item>
+        <item>Norway</item>
+        <item>Poland</item>
+        <item>Portugal</item>
+        <item>Qatar</item>
+        <item>Romania</item>
+        <item>Russia</item>
+        <item>Saudi Arabia</item>
+        <item>Serbia</item>
+        <item>Singapore</item>
+        <item>Slovakia</item>
+        <item>Slovenia</item>
+        <item>South Africa</item>
+        <item>Spain</item>
+        <item>Sweden</item>
+        <item>Switzerland</item>
+        <item>Tajikistan</item>
+        <item>Thailand</item>
+        <item>Turkmenistan</item>
+        <item>UAE</item>
+        <item>Ukraine</item>
+        <item>United Kingdom</item>
+        <item>USA</item>
+        <item>Uzbekistan</item>
+        <item>Vietnam</item>
+    </string-array>
+
+    <string-array name="sort_options">
+        <item>Newest</item>
+        <item>Oldest</item>
+    </string-array>
+</resources>
