@@ -3,6 +3,7 @@ package hasmik.hakobyan.unihelp;
 import androidx.appcompat.app.AlertDialog;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,8 +17,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -46,11 +50,25 @@ public class ForumAdapter extends RecyclerView.Adapter<ForumAdapter.ViewHolder> 
     @Override
     public void onBindViewHolder(@NonNull ForumAdapter.ViewHolder holder, int position) {
         ForumPost forumPost = forumPostListView.get(position);
-
-        // 1. Basic Text Setup (Use String.valueOf for the int likeCount)
         holder.tvUserName.setText(forumPost.userName != null ? forumPost.userName : "Anonymous");
         holder.tvCategory.setText(forumPost.category);
-        if (forumPost.getSpannableStoryText() != null) {
+        String postId = forumPost.id;
+        DatabaseReference commentsRef = FirebaseDatabase.getInstance("https://unihelp-da855-default-rtdb.europe-west1.firebasedatabase.app/")
+                .getReference("comments")
+                .child(postId);
+
+        commentsRef.addValueEventListener(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                long count = snapshot.getChildrenCount();
+                holder.tvCommentCount.setText(String.valueOf(count));
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                holder.tvCommentCount.setText("0");
+            }
+        });        if (forumPost.getSpannableStoryText() != null) {
             holder.tvStoryText.setText(forumPost.getSpannableStoryText());
         } else {
             holder.tvStoryText.setText(forumPost.storyText);
@@ -107,6 +125,11 @@ public class ForumAdapter extends RecyclerView.Adapter<ForumAdapter.ViewHolder> 
                     databaseReference.child(forumPost.id).child("likeCount").setValue(forumPost.likeCount);
                 }
             });
+            holder.ivComment.setOnClickListener(v ->{
+                Intent intent = new Intent(v.getContext(), CommentsActivity.class);
+                intent.putExtra("POST_ID", forumPost.id);
+                v.getContext().startActivity(intent);
+            });
         }
     }
 
@@ -116,14 +139,16 @@ public class ForumAdapter extends RecyclerView.Adapter<ForumAdapter.ViewHolder> 
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvUserName, tvCategory, tvStoryText, tvTimestamp, tvLikeCount;
-        ImageView btnDelete, tvLike;
+        TextView tvUserName, tvCategory, tvStoryText, tvTimestamp, tvLikeCount,tvCommentCount;
+        ImageView btnDelete, tvLike,ivComment;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             tvUserName = itemView.findViewById(R.id.tvUserName);
             tvCategory = itemView.findViewById(R.id.tvCategory);
             tvStoryText = itemView.findViewById(R.id.tvStoryText);
+            tvCommentCount = itemView.findViewById(R.id.tvCommentCount);
+            ivComment = itemView.findViewById(R.id.ivComment);
             tvTimestamp = itemView.findViewById(R.id.tvTimestamp);
             tvLike = itemView.findViewById(R.id.tvLike);
             tvLikeCount = itemView.findViewById(R.id.tvLikeCount);

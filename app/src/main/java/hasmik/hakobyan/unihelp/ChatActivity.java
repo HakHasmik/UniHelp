@@ -62,8 +62,8 @@ public class ChatActivity extends AppCompatActivity {
         });
         findViewById(R.id.toolbar).setOnClickListener(v->finish());
 
-        // 1. Создаем системную инструкцию
-        setupGemini();suggestionsScroll = findViewById(R.id.suggestionsScroll);
+        setupGemini();
+        suggestionsScroll = findViewById(R.id.suggestionsScroll);
         messages = new ArrayList<>();
         chatRecyclerView = findViewById(R.id.chatRecyclerView);
         chatRecyclerView.setLayoutManager(new LinearLayoutManager(this));
