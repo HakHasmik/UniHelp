@@ -40,6 +40,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/avatarContainer"
         app:layout_constraintTop_toTopOf="@+id/avatarContainer" />
+    <ImageView
+        android:id="@+id/tvDelete"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="12dp"
+        android:src="@drawable/delete"
+        app:tint="@color/green"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <!-- Comment Text -->
     <TextView

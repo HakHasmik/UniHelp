@@ -6,6 +6,7 @@ import static android.view.View.VISIBLE;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.SpannableString;
@@ -86,8 +87,20 @@ public class ForumActivity extends AppCompatActivity {
                 overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
             }
         });
+
+// Java
+
         fabMyPosts = findViewById(R.id.fabMyPost);
-        fabMyPosts.setOnClickListener(v -> fetchMyPosts());
+        fabMyPosts.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.white));
+
+        fabMyPosts.setOnClickListener(v -> {
+            fetchMyPosts();
+            fabMyPosts.setTextColor(ContextCompat.getColor(this, R.color.white));
+            v.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.green));
+        });
+// Java
+        fabMyPosts.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.white));
+
         spinnerSort = findViewById(R.id.spinnerSort);
         search_button = findViewById(R.id.search_button);
         searchBlock = findViewById(R.id.searchBlock);
@@ -107,7 +120,8 @@ public class ForumActivity extends AppCompatActivity {
                 checkButton.setImageDrawable(null);
                 // Reset background
             }
-
+            fabMyPosts.setTextColor(ContextCompat.getColor(this, R.color.green));
+            fabMyPosts.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.white));
             filter_posts(etSearch.getText().toString());
         });
         search_button.setOnClickListener(v -> {
@@ -118,6 +132,9 @@ public class ForumActivity extends AppCompatActivity {
                 filter_posts(etSearch.getText().toString());
                 etSearch.setText("");
             }
+            fabMyPosts.setTextColor(ContextCompat.getColor(this, R.color.green));
+            fabMyPosts.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.white));
+
         });
         etSearch.addTextChangedListener(new TextWatcher() {
             @Override
@@ -233,7 +250,8 @@ public class ForumActivity extends AppCompatActivity {
 
     private void updateButtonStyles(Button selectedButton) {
         Button[] categoryButtons = {btnIT, btnMed, btnScience, btnBusiness, btnEdu, btnEng, btnArts, btnSales, btnLaw, all};
-
+        fabMyPosts.setTextColor(ContextCompat.getColor(this, R.color.green));
+        fabMyPosts.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.white));
         for (Button btn : categoryButtons) {
             // Приводим к MaterialButton, чтобы получить доступ к Stroke
             MaterialButton mBtn = (MaterialButton) btn;

@@ -46,7 +46,7 @@ public class ChatActivity extends AppCompatActivity {
     ImageView sendButton;
     EditText messageEditText;
     ChipGroup chipGroup;
-    private final String GEMINI_API_KEY = "AIzaSyDINTzKXuMoytXaOanoYkwqqM_iCdbl93s";
+    private final String GEMINI_API_KEY = Keys.GEMINI_API_KEY;
     private GenerativeModelFutures model;
     HorizontalScrollView suggestionsScroll;
 
@@ -137,7 +137,7 @@ public class ChatActivity extends AppCompatActivity {
             // When a user clicks a chip, it can be sent to the chat
             chip.setOnClickListener(v -> {
                 String selectedQuestion = chip.getText().toString();
-                Message newMessage = new Message(selectedQuestion, true); // true, потому что это человек
+                Message newMessage = new Message(selectedQuestion, true);
                 messages.add(newMessage);
                 chatAdapter.notifyItemInserted(messages.size() - 1);
                 chatRecyclerView.scrollToPosition(messages.size() - 1);

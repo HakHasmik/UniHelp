@@ -1,17 +1,20 @@
 package hasmik.hakobyan.unihelp;
 
-import android.content.Intent;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -19,97 +22,106 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
-import java.util.HashMap;
 import java.util.List;
 
 public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHolder> {
     List<Comment> commentList;
-    private final int[] avatarColors = {
-            Color.parseColor("#F44336"), // Red
-            Color.parseColor("#E91E63"), // Pink
-            Color.parseColor("#9C27B0"), // Purple
-            Color.parseColor("#673AB7"), // Deep Purple
-            Color.parseColor("#3F51B5"), // Indigo
-            Color.parseColor("#2196F3"), // Blue
-            Color.parseColor("#009688"), // Teal
-            Color.parseColor("#4CAF50"), // Green
-            Color.parseColor("#FF9800"), // Orange
-            Color.parseColor("#795548")  // Brown
-    };
+    Context context;
+    private String postId;
+    private OnReplyClickListener replyClickListener; // <--- ДОБАВЛЕНО
 
+    public interface OnReplyClickListener { // <--- ИНТЕРФЕЙС
+        void onReplyClick(Comment comment);
+    }
+
+    private final int[] avatarColors = {Color.parseColor("#F44336"), Color.parseColor("#E91E63"), Color.parseColor("#9C27B0"), Color.parseColor("#673AB7"), Color.parseColor("#3F51B5"), Color.parseColor("#2196F3"), Color.parseColor("#009688"), Color.parseColor("#4CAF50"), Color.parseColor("#FF9800"), Color.parseColor("#795548")};
+
+    public CommentsAdapter(List<Comment> commentList, String postId, OnReplyClickListener listener) {
+        this.commentList = commentList;
+        this.postId = postId;
+        this.replyClickListener = listener;
+    }
+
+    public void setContext(Context context) {
+        this.context = context;
+    }
 
     @NonNull
     @Override
-    public CommentsAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_comment, parent, false);
-        return new CommentsAdapter.ViewHolder(view);
-    }
-
-    // Inside CommentsAdapter.java
-    private String postId;
-
-    public CommentsAdapter(List<Comment> commentList, String postId) {
-        this.commentList = commentList;
-        this.postId = postId;
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_comment, parent, false);
+        return new ViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Comment comment = commentList.get(position);
 
-        // Set Basic Data
+        // --- ЛОГИКА ОТСТУПА (ИНСТА-СТИЛЬ) ---
+        ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) holder.avatarContainer.getLayoutParams();
+        float density = holder.itemView.getContext().getResources().getDisplayMetrics().density;
+
+        if (comment.getParentId() != null) {
+            params.setMarginStart((int) (45 * density)); // Сдвигаем аватар вправо
+            params.width = (int) (45 * density); // Уменьшаем аватар
+            params.height = (int) (45 * density);
+            holder.tvViewReplies.setVisibility(View.GONE);
+        } else {
+            params.setMarginStart(0);
+            params.width = (int) (70 * density);
+            params.height = (int) (70 * density);
+            holder.tvViewReplies.setVisibility(View.GONE); // Пока скрываем кнопку "view", так как список плоский
+        }
+
+        holder.avatarContainer.setLayoutParams(params);
+
         holder.tvCommentUser.setText(comment.getUserName());
         holder.tvCommentBody.setText(comment.getCommentText());
         holder.tvCommentDate.setText("• " + comment.getTimestamp());
         holder.tvInitial.setText(comment.getInitial());
-
-        // Set Like Count UI safely
-        if (holder.tvLikeCount != null) {
+        if (holder.tvLikeCount != null)
             holder.tvLikeCount.setText(String.valueOf(comment.getLikeCount()));
-        }
+
         int colorIndex = Math.abs(comment.getInitial().hashCode()) % avatarColors.length;
-        int selectedColor = avatarColors[colorIndex];
         if (holder.avatarContainer != null) {
             Drawable background = holder.avatarContainer.getBackground();
-            if (background != null) {
-                background.setTint(selectedColor);
-            }
+            if (background != null) background.setTint(avatarColors[colorIndex]);
         }
+
+        // Reply Click
+        holder.tvReplyAction.setOnClickListener(v -> {
+            if (replyClickListener != null) replyClickListener.onReplyClick(comment);
+        });
+
+        // Like Logic (ОСТАВЛЕНА БЕЗ ИЗМЕНЕНИЙ)
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         if (currentUser == null || comment.getId() == null) return;
-
+        if (comment.getUserName() != null && comment.getUserName().equals(currentUser.getDisplayName())) {
+            holder.tvDelete.setVisibility(View.VISIBLE);
+            holder.tvDelete.setOnClickListener(v ->
+                    showDeleteDialog(postId, comment.getId(),position, holder)
+            );
+        } else {
+            holder.tvDelete.setVisibility(View.GONE);
+        }
         String currentUserName = currentUser.getDisplayName() != null ? currentUser.getDisplayName() : "Anonymous";
-
-        // Check Like State
         boolean isLiked = comment.getLikedBy().containsKey(currentUserName);
         holder.tvLikeAction.setTextColor(isLiked ? Color.BLUE : Color.GRAY);
         holder.tvLikeCount.setTextColor(isLiked ? Color.BLUE : Color.GRAY);
 
-        // Database Reference (Correct path: comments -> postId -> commentId)
         DatabaseReference commentRef = FirebaseDatabase.getInstance("https://unihelp-da855-default-rtdb.europe-west1.firebasedatabase.app/")
-                .getReference("comments")
-                .child(postId)
-                .child(comment.getId());
+                .getReference("comments").child(postId).child(comment.getId());
 
         holder.tvLikeAction.setOnClickListener(v -> {
             if (comment.getLikedBy().containsKey(currentUserName)) {
-                // Unlike
                 comment.setLikeCount(comment.getLikeCount() - 1);
                 comment.getLikedBy().remove(currentUserName);
             } else {
-                // Like
                 comment.setLikeCount(comment.getLikeCount() + 1);
                 comment.getLikedBy().put(currentUserName, true);
             }
-
-            // Update UI
             holder.tvLikeAction.setTextColor(comment.getLikedBy().containsKey(currentUserName) ? Color.BLUE : Color.GRAY);
-            if (holder.tvLikeCount != null) {
-                holder.tvLikeCount.setText(String.valueOf(comment.getLikeCount()));
-            }
-
-            // Save to Firebase
+            holder.tvLikeCount.setText(String.valueOf(comment.getLikeCount()));
             commentRef.child("likedBy").setValue(comment.getLikedBy());
             commentRef.child("likeCount").setValue(comment.getLikeCount());
         });
@@ -122,15 +134,8 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         public FrameLayout avatarContainer;
-        public TextView tvInitial;
-        public TextView tvCommentUser;
-        public TextView tvCommentBody;
-        public LinearLayout llActions;
-        public TextView tvLikeAction;
-        public TextView tvReplyAction;
-        public TextView tvCommentDate;
-        public TextView tvViewReplies;
-        public TextView tvLikeCount;
+        public TextView tvInitial, tvCommentUser, tvCommentBody, tvLikeAction, tvReplyAction, tvCommentDate, tvViewReplies, tvLikeCount;
+        ImageView tvDelete;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -139,11 +144,39 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
             tvInitial = itemView.findViewById(R.id.tvInitial);
             tvCommentUser = itemView.findViewById(R.id.tvCommentUser);
             tvCommentBody = itemView.findViewById(R.id.tvCommentBody);
-            llActions = itemView.findViewById(R.id.llActions);
             tvLikeAction = itemView.findViewById(R.id.tvLikeAction);
             tvReplyAction = itemView.findViewById(R.id.tvReplyAction);
             tvCommentDate = itemView.findViewById(R.id.tvCommentDate);
             tvViewReplies = itemView.findViewById(R.id.tvViewReplies);
+            tvDelete = itemView.findViewById(R.id.tvDelete);
         }
+    }
+
+    private void showDeleteDialog(String postId, String commentId, int position, ViewHolder holder) {
+        new AlertDialog.Builder(holder.itemView.getContext(), com.google.android.material.R.style.Theme_MaterialComponents_DayNight_Dialog_Alert)
+                .setTitle("Delete Comment")
+                .setMessage("Are you sure you want to delete this comment?")
+                .setPositiveButton("Delete", (dialog, which) -> deleteCommentFromFirebase(postId, commentId, position, holder))
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void deleteCommentFromFirebase(String postId, String commentId, int position, ViewHolder holder) {
+        DatabaseReference ref = FirebaseDatabase.getInstance("https://unihelp-da855-default-rtdb.europe-west1.firebasedatabase.app/")
+                .getReference("comments")
+                .child(postId)    // Сначала заходим в папку поста
+                .child(commentId); // Затем выбираем конкретный комментарий
+
+        ref.removeValue().addOnSuccessListener(aVoid -> {
+            // Проверяем, не изменился ли список, пока шел запрос
+            if (position != RecyclerView.NO_POSITION && position < commentList.size()) {
+                commentList.remove(position);
+                notifyItemRemoved(position);
+                // Если есть ответы на этот коммент в плоском списке, их тоже нужно удалить из списка или обновить данные
+                Toast.makeText(holder.itemView.getContext(), "Deleted", Toast.LENGTH_SHORT).show();
+            }
+        }).addOnFailureListener(e -> {
+            Toast.makeText(holder.itemView.getContext(), "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        });
     }
 }
