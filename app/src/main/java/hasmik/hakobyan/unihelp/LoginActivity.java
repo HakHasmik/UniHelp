@@ -72,33 +72,27 @@ public class LoginActivity extends AppCompatActivity {
         String password = editTextPassword.getText().toString().trim();
 
         if (TextUtils.isEmpty(email) || TextUtils.isEmpty(password)) {
-            Toast.makeText(this, "Заполните все поля", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Fill in all the fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        buttonLogin.setEnabled(false); // Отключаем кнопку, чтобы не было повторных кликов
-
+        buttonLogin.setEnabled(false);
         mAuth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this, task -> {
-                    buttonLogin.setEnabled(true); // Включаем обратно после ответа
-
+                    buttonLogin.setEnabled(true);
                     if (task.isSuccessful()) {
                         FirebaseUser user = mAuth.getCurrentUser();
 
-                        // ПРОВЕРКА: Подтвержден ли Email?
                         if (user != null && user.isEmailVerified()) {
-                            // Если ДА — пускаем в главное меню
-                            Toast.makeText(LoginActivity.this, "Вход выполнен!", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(LoginActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
                             startActivity(new Intent(LoginActivity.this, MainActivity.class));
                             finish();
                         } else {
-                            // Если НЕТ — вылогиниваем и просим проверить почту
                             mAuth.signOut();
-                            Toast.makeText(LoginActivity.this, "Пожалуйста, подтвердите почту (проверьте СПАМ)!", Toast.LENGTH_LONG).show();
+                            Toast.makeText(LoginActivity.this, "Please check your email(spam)", Toast.LENGTH_LONG).show();
                         }
                     } else {
-                        // Ошибка входа (неверный пароль и т.д.)
-                        Toast.makeText(LoginActivity.this, "Ошибка: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(LoginActivity.this, "Error" + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }

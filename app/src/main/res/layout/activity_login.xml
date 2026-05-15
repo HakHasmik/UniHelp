@@ -10,17 +10,18 @@
 
 
     <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="100dp"
+        android:layout_marginTop="90dp"
         android:background="@drawable/login"
         android:orientation="vertical"
-        android:padding="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintHeight_percent="0.4"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.6">
 
         <TextView
             android:id="@+id/loginText"
@@ -28,27 +29,31 @@
             android:layout_height="wrap_content"
             android:text="@string/login"
             android:textAlignment="center"
-            android:textSize="36sp"
+            android:textSize="56sp"
             android:textStyle="bold" />
 
         <EditText
+            android:layout_marginTop="20dp"
+            android:textSize="25sp"
             android:id="@+id/email"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.6"
             android:background="@drawable/button"
             android:hint="@string/email"
-            android:textColor="@color/black"
-            android:inputType="textEmailAddress"/>
+            android:inputType="textEmailAddress"
+            android:textColor="@color/black" />
 
         <EditText
+            android:layout_marginTop="20dp"
             android:id="@+id/password"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:layout_marginTop="20dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/button"
             android:hint="@string/password"
             android:inputType="textPassword"
+            android:layout_weight="0.6"
+            android:textSize="25sp"
             android:textColor="@color/black"
             android:textColorHighlight="@color/cardview_dark_background" />
 
@@ -56,42 +61,45 @@
             android:id="@+id/button_start"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="20dp"
             android:layout_marginBottom="8dp"
             android:background="@drawable/button"
             android:text="@string/login"
             android:textColor="@color/white"
-            android:textSize="15sp"
+            android:layout_weight="0.6"
+            android:textSize="25sp"
             app:backgroundTint="@color/green" />
 
         <LinearLayout
+            android:layout_weight="1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
             android:orientation="horizontal"
-            android:weightSum="3">
+       >
 
             <TextView
-
                 android:id="@+id/create_account"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:text="@string/create_account_underline" />
+                android:text="@string/create_account_underline"
+                android:textSize="21sp" />
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/create_account"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="1"
+                android:layout_weight="0.5"
                 android:text="|"
-                android:textAlignment="textEnd"/>
-
+                android:gravity="center_horizontal"
+                android:textSize="21sp" />
             <TextView
-                android:textAlignment="textEnd"
                 android:id="@+id/continue_as"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:text="@string/continue_as" />
+                android:text="@string/continue_as"
+                android:textAlignment="textEnd"
+                android:textSize="21sp" />
         </LinearLayout>
 
     </LinearLayout>

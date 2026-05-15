@@ -8,6 +8,7 @@ import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.Toolbar;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -55,6 +56,8 @@ public class CommentsActivity extends AppCompatActivity {
         rvComments = findViewById(R.id.rvComments);
         sendButton = findViewById(R.id.btnSend);
         etComment = findViewById(R.id.etComment);
+        androidx.appcompat.widget.Toolbar  toolbar = findViewById(R.id.toolbar);
+        toolbar.setOnClickListener(v -> finish());
 
         postId = getIntent().getStringExtra("POST_ID");
         commentList = new ArrayList<>();
@@ -89,6 +92,7 @@ public class CommentsActivity extends AppCompatActivity {
                 postComment();
             }
         });
+
     }
 
     private void postComment() {

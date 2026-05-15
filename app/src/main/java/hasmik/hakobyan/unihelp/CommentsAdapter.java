@@ -19,10 +19,15 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHolder> {
     List<Comment> commentList;
@@ -164,17 +169,35 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
     private void deleteCommentFromFirebase(String postId, String commentId, int position, ViewHolder holder) {
         DatabaseReference ref = FirebaseDatabase.getInstance("https://unihelp-da855-default-rtdb.europe-west1.firebasedatabase.app/")
                 .getReference("comments")
-                .child(postId)    // Сначала заходим в папку поста
-                .child(commentId); // Затем выбираем конкретный комментарий
+                .child(postId);
 
-        ref.removeValue().addOnSuccessListener(aVoid -> {
-            // Проверяем, не изменился ли список, пока шел запрос
-            if (position != RecyclerView.NO_POSITION && position < commentList.size()) {
-                commentList.remove(position);
-                notifyItemRemoved(position);
-                // Если есть ответы на этот коммент в плоском списке, их тоже нужно удалить из списка или обновить данные
-                Toast.makeText(holder.itemView.getContext(), "Deleted", Toast.LENGTH_SHORT).show();
-            }
+        // 1. Delete the main comment
+        ref.child(commentId).removeValue().addOnSuccessListener(aVoid -> {
+
+            // 2. Query for all replies that have this comment as their parent
+            ref.orderByChild("parentId").equalTo(commentId)
+                    .addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            for (DataSnapshot ds : snapshot.getChildren()) {
+                                ds.getRef().removeValue(); // Delete each reply found
+                            }
+
+                            // 3. Update the UI list
+                            if (position != RecyclerView.NO_POSITION && position < commentList.size()) {
+                                // Logic to remove the parent and potentially visible replies from your list
+                                commentList.remove(position);
+                                notifyItemRemoved(position);
+                                Toast.makeText(holder.itemView.getContext(), "Deleted comment and replies", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+                            // Handle error
+                        }
+                    });
+
         }).addOnFailureListener(e -> {
             Toast.makeText(holder.itemView.getContext(), "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         });

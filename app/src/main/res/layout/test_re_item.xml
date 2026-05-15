@@ -10,8 +10,8 @@
 
     <!-- Use FrameLayout to allow floating the heart icon -->
     <FrameLayout
-        android:layout_width="400dp"
-        android:layout_height="400dp"
+        android:layout_width="350dp"
+        android:layout_height="350dp"
         android:padding="16dp">
         <ImageView
             android:id="@+id/liked_icon"

@@ -59,26 +59,23 @@ public class SignupActivity extends AppCompatActivity {
                         FirebaseUser user = mAuth.getCurrentUser();
                         if (user != null) {
 
-                            // 1. Сначала подготавливаем обновление профиля (ИМЯ)
                             UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
                                     .setDisplayName(name)
                                     .build();
 
-                            // 2. ОТПРАВЛЯЕМ обновление в Firebase
                             user.updateProfile(profileUpdates).addOnCompleteListener(updateTask -> {
                                 if (updateTask.isSuccessful()) {
-                                    Log.d("FIREBASE", "Имя успешно сохранено!");
 
                                     user.sendEmailVerification()
                                             .addOnCompleteListener(verificationTask -> {
                                                 buttonSignup.setEnabled(true);
                                                 if (verificationTask.isSuccessful()) {
-                                                    Toast.makeText(SignupActivity.this, "Успех! Письмо отправлено.", Toast.LENGTH_LONG).show();
+                                                    Toast.makeText(SignupActivity.this, "Success! The email has been sent", Toast.LENGTH_LONG).show();
                                                     mAuth.signOut();
                                                     startActivity(new Intent(SignupActivity.this, LoginActivity.class));
                                                     finish();
                                                 } else {
-                                                    Log.e("FIREBASE", "Ошибка почты: " + verificationTask.getException().getMessage());
+                                                    Log.e("FIREBASE", "Email error " + verificationTask.getException().getMessage());
                                                 }
                                             });
                                 }
@@ -86,7 +83,7 @@ public class SignupActivity extends AppCompatActivity {
                         }
                     } else {
                         buttonSignup.setEnabled(true);
-                        Toast.makeText(SignupActivity.this, "Ошибка: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SignupActivity.this, "Error: " + task.getException().getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }

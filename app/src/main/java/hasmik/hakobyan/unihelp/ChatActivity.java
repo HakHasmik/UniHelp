@@ -2,6 +2,7 @@ package hasmik.hakobyan.unihelp;
 
 import static android.view.View.GONE;
 
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.util.Log;
 import android.util.TypedValue;
@@ -21,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.load.model.Model;
+import com.google.ai.client.generativeai.java.ChatFutures;
 import com.google.ai.client.generativeai.java.GenerativeModelFutures;
 
 import com.google.ai.client.generativeai.GenerativeModel;
@@ -45,6 +47,7 @@ public class ChatActivity extends AppCompatActivity {
     private ChatAdapter chatAdapter;
     ImageView sendButton;
     EditText messageEditText;
+    private ChatFutures chatSession;
     ChipGroup chipGroup;
     private final String GEMINI_API_KEY = Keys.GEMINI_API_KEY;
     private GenerativeModelFutures model;
@@ -53,7 +56,6 @@ public class ChatActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_chat);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -71,6 +73,7 @@ public class ChatActivity extends AppCompatActivity {
         chatRecyclerView.setAdapter(chatAdapter);
         sendButton = findViewById(R.id.sendButton);
         messageEditText = findViewById(R.id.messageEditText);
+        chatSession = model.startChat();
         ChipGroup chipGroup = findViewById(R.id.chipGroup);
         setupRandomQuestions(chipGroup);
 
@@ -185,21 +188,37 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void askGemini(String userText) {
+        // 1. Скрываем подсказки
         if (!messages.isEmpty()){
             suggestionsScroll.setVisibility(View.GONE);
         }
 
+        // 2. Добавляем временное сообщение "Typing..." в чат
+        Message typingMessage = new Message("typing...", false);
+        runOnUiThread(() -> {
+            messages.add(typingMessage);
+            chatAdapter.notifyItemInserted(messages.size() - 1);
+            chatRecyclerView.scrollToPosition(messages.size() - 1);
+        });
+
         Content content = new Content.Builder().addText(userText).build();
-        ListenableFuture<GenerateContentResponse> response = model.generateContent(content);
+        ListenableFuture<GenerateContentResponse> response = chatSession.sendMessage(content);
 
         Futures.addCallback(response, new FutureCallback<GenerateContentResponse>() {
             @Override
             public void onSuccess(GenerateContentResponse result) {
                 String botText = result.getText();
 
-                // Обновляем UI (обязательно в основном потоке!)
                 runOnUiThread(() -> {
-                    messages.add(new Message(botText, false)); // false = бот
+                    // 3. УДАЛЯЕМ сообщение с точками перед тем как показать ответ
+                    int typingIndex = messages.indexOf(typingMessage);
+                    if (typingIndex != -1) {
+                        messages.remove(typingIndex);
+                        chatAdapter.notifyItemRemoved(typingIndex);
+                    }
+
+                    // 4. Добавляем настоящий ответ
+                    messages.add(new Message(botText, false));
                     chatAdapter.notifyItemInserted(messages.size() - 1);
                     chatRecyclerView.scrollToPosition(messages.size() - 1);
                 });
@@ -208,9 +227,17 @@ public class ChatActivity extends AppCompatActivity {
             @Override
             public void onFailure(Throwable t) {
                 runOnUiThread(() -> {
-                    // This will show the EXACT reason for the error
-                    Toast.makeText(ChatActivity.this, "Error: " + t.getMessage(), Toast.LENGTH_LONG).show();
-                    android.util.Log.e("GEMINI_ERROR", "Details: ", t);
+                    // Удаляем точки даже при ошибке
+                    int typingIndex = messages.indexOf(typingMessage);
+                    if (typingIndex != -1) {
+                        messages.remove(typingIndex);
+                        chatAdapter.notifyItemRemoved(typingIndex);
+                    }
+
+                    String errorMessage = "Oops! Something went wrong. Please try again.";
+                    messages.add(new Message(errorMessage, false));
+                    chatAdapter.notifyItemInserted(messages.size() - 1);
+                    chatRecyclerView.scrollToPosition(messages.size() - 1);
                 });
             }
         }, ContextCompat.getMainExecutor(this));

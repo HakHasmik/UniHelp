@@ -17,23 +17,21 @@
         <ImageView
             android:id="@+id/image"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:src="@drawable/location" />
 
         <TextView
             android:letterSpacing="0.08"
-
             android:id="@+id/text"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="top
-"
+            android:layout_height="match_parent"
+            android:layout_gravity="top"
             android:layout_marginTop="4dp"
             android:layout_weight="8"
             android:text="Main text example"
             android:textColor="@color/black"
-            android:textSize="14sp" />
+            android:textSize="19sp" />
 
 
     </LinearLayout>

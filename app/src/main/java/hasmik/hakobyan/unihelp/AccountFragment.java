@@ -1,6 +1,8 @@
 package hasmik.hakobyan.unihelp;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -12,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.FrameLayout;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -24,12 +27,13 @@ import com.google.firebase.auth.FirebaseUser;
 import java.util.ArrayList;
 
 public class AccountFragment extends Fragment {
-    TextView account_name, account_email;
+    TextView account_name, account_email, tvInitial;
     AccountAdapter accountAdapter1, accountAdapter2, accountAdapter3;
     ArrayList<ListData> dataArrayList1, dataArrayList2, dataArrayList3;
     ListData listData;
     ListView listView1, listView2, listView3;
     FirebaseUser user;
+    FrameLayout avatar;
 
     public AccountFragment() {
     }
@@ -47,15 +51,24 @@ public class AccountFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_account, container, false);
         account_name = view.findViewById(R.id.name);
         account_email = view.findViewById(R.id.email);
+        final int[] avatarColors = {Color.parseColor("#F44336"), Color.parseColor("#E91E63"), Color.parseColor("#9C27B0"), Color.parseColor("#673AB7"), Color.parseColor("#3F51B5"), Color.parseColor("#2196F3"), Color.parseColor("#009688"), Color.parseColor("#4CAF50"), Color.parseColor("#FF9800"), Color.parseColor("#795548")};
 
         user = FirebaseAuth.getInstance().getCurrentUser();
+        tvInitial = view.findViewById(R.id.tvInitial);
+        avatar = view.findViewById(R.id.avatar);
         if (user != null) {
             String name = user.getDisplayName();
             String email = user.getEmail();
             account_name.setText(name);
             account_email.setText(email);
+            char initial = name.charAt(0);
+            int colorIndex = initial % avatarColors.length;
+            tvInitial.setText(String.valueOf(initial));
+            Drawable background = avatar.getBackground();
+            if (background != null) background.setTint(avatarColors[colorIndex]);
+
         } else {
-            account_name.setText("");
+            account_name.setText("Guest");
             account_email.setText("");
         }
         listView1 = view.findViewById(R.id.first_list);
@@ -84,6 +97,7 @@ public class AccountFragment extends Fragment {
         }
         accountAdapter1 = new AccountAdapter(getContext(), dataArrayList1);
         listView1.setAdapter(accountAdapter1);
+
         accountAdapter2 = new AccountAdapter(getContext(), dataArrayList2);
         listView2.setAdapter(accountAdapter2);
         accountAdapter3 = new AccountAdapter(getContext(), dataArrayList3);
@@ -166,7 +180,8 @@ public class AccountFragment extends Fragment {
                                 .setTextColor(getResources().getColor(R.color.green));
 
                         dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE)
-                                .setTextColor(android.graphics.Color.GRAY);break;
+                                .setTextColor(android.graphics.Color.GRAY);
+                        break;
                 }
             }
         });

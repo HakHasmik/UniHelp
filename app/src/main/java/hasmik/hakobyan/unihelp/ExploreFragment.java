@@ -3,6 +3,8 @@ package hasmik.hakobyan.unihelp;
 import static com.google.firebase.auth.AuthKt.getAuth;
 
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 
@@ -21,6 +23,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.material.card.MaterialCardView;
@@ -38,11 +41,13 @@ public class ExploreFragment extends Fragment implements TestAdapter.OnItemClick
     List<TestItem> testItemList;
     private RecyclerView recyclerView;
     private RecyclerView.Adapter testAdapter;
+    FrameLayout avatar;
     private RecyclerView.LayoutManager layoutManager;
     TextView welcome_name, long_text, date;
     private CardView favorites_card, account, other;
     MaterialCardView see;
-    FrameLayout forum,chat;
+    FrameLayout forum, chat;
+    TextView tvInitial;
 
     public ExploreFragment() {
         // Required empty public constructor
@@ -60,7 +65,7 @@ public class ExploreFragment extends Fragment implements TestAdapter.OnItemClick
             return insets;
         });
         forum = view.findViewById(R.id.forum);
-        chat =  view.findViewById(R.id.chat_support);
+        chat = view.findViewById(R.id.chat_support);
         testItemList = new ArrayList<>();
         fillTestList();
         recyclerView = view.findViewById(R.id.re_test);
@@ -113,13 +118,24 @@ public class ExploreFragment extends Fragment implements TestAdapter.OnItemClick
                 startActivity(i);
             }
         });
+        final int[] avatarColors = {Color.parseColor("#F44336"), Color.parseColor("#E91E63"), Color.parseColor("#9C27B0"), Color.parseColor("#673AB7"), Color.parseColor("#3F51B5"), Color.parseColor("#2196F3"), Color.parseColor("#009688"), Color.parseColor("#4CAF50"), Color.parseColor("#FF9800"), Color.parseColor("#795548")};
+
+        tvInitial = view.findViewById(R.id.tvInitial);
         mAuth = FirebaseAuth.getInstance();
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        avatar = view.findViewById(R.id.avatar);
+
         if (user != null) {
             String name = user.getDisplayName();
             welcome_name.setText(name);
+            char initial = name.charAt(0);
+            int colorIndex = initial % avatarColors.length;
+            tvInitial.setText(String.valueOf(initial));
+            Drawable background = avatar.getBackground();
+            if (background != null) background.setTint(avatarColors[colorIndex]);
+
         } else {
-            welcome_name.setText("");
+            welcome_name.setText("Guest");
         }
         favorites_card.setOnClickListener(new View.OnClickListener() {
             @Override
