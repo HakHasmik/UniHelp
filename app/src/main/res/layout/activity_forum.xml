@@ -97,7 +97,7 @@
                 android:inputType="none"
                 android:paddingTop="12dp"
                 android:paddingBottom="12dp"
-                android:text="Newest"
+                android:text="Oldest"
                 android:textStyle="bold"
                 android:textColor="@color/green"
                 android:textSize="20sp" />

@@ -106,7 +106,7 @@
             android:backgroundTint="#E3F2FD"
             android:paddingHorizontal="14dp"
             android:paddingVertical="6dp"
-            android:text="85% match"
+            android:text="Pass tests!"
             android:textColor="#1976D2"
             android:textSize="16sp"
             android:textStyle="bold"

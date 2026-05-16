@@ -17,11 +17,11 @@
         android:background="@drawable/login"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintHeight_percent="0.4"
+        app:layout_constraintHeight_percent="0.35"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintWidth_percent="0.6">
+        app:layout_constraintWidth_percent="0.55">
 
         <TextView
             android:id="@+id/loginText"
@@ -74,8 +74,7 @@
             android:layout_weight="1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-       >
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/create_account"
@@ -85,10 +84,10 @@
                 android:text="@string/create_account_underline"
                 android:textSize="21sp" />
             <TextView
-                android:id="@+id/create_account"
+                android:id="@+id/c"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_weight="0.5"
+                android:layout_weight="0.1"
                 android:text="|"
                 android:gravity="center_horizontal"
                 android:textSize="21sp" />
