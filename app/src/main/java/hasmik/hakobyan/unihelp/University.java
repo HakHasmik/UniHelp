@@ -13,6 +13,15 @@ public class University {
     private String image_url;
     private String description;
     private boolean is_liked;
+    private int match;
+
+    public int getMatch() {
+        return match;
+    }
+
+    public void setMatch(int match) {
+        this.match = match;
+    }
 
     public University() {
     }

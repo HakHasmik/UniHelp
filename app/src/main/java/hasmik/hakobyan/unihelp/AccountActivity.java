@@ -27,7 +27,6 @@ import java.util.Map;
 public class AccountActivity extends AppCompatActivity {
     TextView header, description;
     ImageView btnBack;
-    MaterialButton btn_get_suggestions;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,22 +49,9 @@ public class AccountActivity extends AppCompatActivity {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Закрываем текущую Activity
                 finish();
                 overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
             }
-        });
-        btn_get_suggestions = findViewById(R.id.btn_get_suggestions);
-        btn_get_suggestions.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-
-            intent.putExtra("TARGET_FRAGMENT", "education");
-
-            // Optional: This clears the activity stack so the user doesn't
-            // get "stuck" in a loop when pressing the back button.
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-
-            startActivity(intent);
         });
         HashMap<String, CategoryData> hash = new HashMap<>();
         hash.putIfAbsent("Technology & IT", new CategoryData(R.drawable.result_it, R.drawable.result_it_image, R.color.it, "Technology & IT", "Design software, AI, and cybersecurity. Become a Developer or Data Scientist.", getString(R.string.desc_it)));

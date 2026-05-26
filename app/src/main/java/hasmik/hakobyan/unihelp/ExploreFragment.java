@@ -87,7 +87,7 @@ public class ExploreFragment extends Fragment implements TestAdapter.OnItemClick
         recyclerView.setAdapter(testAdapter);
         welcome_name = view.findViewById(R.id.welcome_name);
         long_text = view.findViewById(R.id.long_text);
-        favorites_card = view.findViewById(R.id.card2);
+        //favorites_card = view.findViewById(R.id.card2);
         account = view.findViewById(R.id.card3);
         other = view.findViewById(R.id.card1);
         see = view.findViewById(R.id.see);
@@ -137,15 +137,15 @@ public class ExploreFragment extends Fragment implements TestAdapter.OnItemClick
         } else {
             welcome_name.setText("Guest");
         }
-        favorites_card.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getContext(), LikedTestsActivity.class);
-
-                intent.putExtra("all_items_list", (ArrayList<TestItem>) testItemList);
-                startActivity(intent);
-            }
-        });
+//        favorites_card.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                Intent intent = new Intent(getContext(), LikedTestsActivity.class);
+//
+//                intent.putExtra("all_items_list", (ArrayList<TestItem>) testItemList);
+//                startActivity(intent);
+//            }
+//        });
         return view;
     }
 
@@ -164,8 +164,8 @@ public class ExploreFragment extends Fragment implements TestAdapter.OnItemClick
 
     @Override
     public void onItemClick(int position) {
-        testItemList.get(position);
         Intent intent = new Intent(getContext(), TestActivity.class);
+        intent.putExtra("TARGET_TAB", position);
         startActivity(intent);
     }
 

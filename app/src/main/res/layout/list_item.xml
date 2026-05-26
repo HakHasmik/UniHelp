@@ -31,7 +31,7 @@
             android:layout_weight="8"
             android:text="Main text example"
             android:textColor="@color/black"
-            android:textSize="19sp" />
+            android:textSize="15sp" />
 
 
     </LinearLayout>

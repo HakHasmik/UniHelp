@@ -120,8 +120,8 @@
 
             <ImageView
                 android:id="@+id/check_button"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
 
                 android:background="@drawable/bg_check_off"
                 android:focusable="true"
@@ -129,8 +129,8 @@
 
             <ImageView
                 android:id="@+id/liked_icon"
-                android:layout_width="42dp"
-                android:layout_height="42dp"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
                 android:focusable="true"
                 android:src="@drawable/liked_filled" />
         </LinearLayout>

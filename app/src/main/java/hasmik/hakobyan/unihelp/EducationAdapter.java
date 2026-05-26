@@ -119,46 +119,16 @@ public class EducationAdapter extends RecyclerView.Adapter<EducationAdapter.View
                 }
             }
         });
-        if (result1 != null && university.getCategory() != null&&!result1.isEmpty()) {
-            int maxScore = -1;
-            for (String uniCategory : university.getCategory())
-                if (result1.get(uniCategory) > maxScore) {
-                    maxScore = result1.get(uniCategory);
 
-                }
-            int matchPercent = maxScore;
-            double calculatedMatch;
 
-            if (percentTotal == 0) {
-                calculatedMatch = matchPercent;
-            } else if (percentTotal < 50 && !university.getCountry().equals(userCountry)) {
-                calculatedMatch = matchPercent * 0.7;
-            } else if (percentTotal > 50 && !university.getCountry().equals(userCountry)) {
-                calculatedMatch = matchPercent * 1.2;
-            } else {
-                calculatedMatch = matchPercent;
-            }
-
-            int finalMatch = (int) Math.max(0, Math.min(calculatedMatch, 100));
-            percent = finalMatch + "% match";
-
-            holder.percent.setText(percent);
-            final String finalPercent = percent;
-            holder.itemView.setOnClickListener(v -> {
-                Intent intent = new Intent(context, UniversityDetailActivity.class);
-                intent.putExtra("university_id", university.getId());
-                intent.putExtra("match_percent", finalPercent);
-                context.startActivity(intent);
-            });
-        }
-        else {
-            holder.itemView.setOnClickListener(v -> {
-                Intent intent = new Intent(context, UniversityDetailActivity.class);
-                intent.putExtra("university_id", university.getId());
-
-                context.startActivity(intent);
-            });
-        }
+        String percent = university.getMatch() + "% match";
+        holder.percent.setText(percent);
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(context, UniversityDetailActivity.class);
+            intent.putExtra("university_id", university.getId());
+            intent.putExtra("match_percent", percent);
+            context.startActivity(intent);
+        });
 
 
     }

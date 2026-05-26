@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public class Comment {
-    private boolean isExpanded = false; // По умолчанию ответы скрыты
+    private boolean isExpanded = false;
 
     private int repliesCount;
     private String id;
@@ -14,7 +14,7 @@ public class Comment {
     private String commentText;
     private String timestamp;
     private int likeCount;
-    private String parentId; // <--- ДОБАВЛЕНО: ID главного комментария
+    private String parentId;
     public Map<String, Boolean> likedBy = new HashMap<>();
 
     public Comment() { }
@@ -26,7 +26,7 @@ public class Comment {
         this.timestamp = timestamp;
         this.likeCount = likeCount;
         this.likedBy = (likedBy != null) ? likedBy : new HashMap<>();
-        this.parentId = parentId; // <--- ДОБАВЛЕНО
+        this.parentId = parentId;
     }
 
     public String getInitial() {
@@ -53,6 +53,6 @@ public class Comment {
     public void setLikeCount(int likeCount) { this.likeCount = likeCount; }
     public Map<String, Boolean> getLikedBy() { return likedBy == null ? new HashMap<>() : likedBy; }
 
-    public String getParentId() { return parentId; } // <--- Геттер
-    public void setParentId(String parentId) { this.parentId = parentId; } // <--- Сеттер
+    public String getParentId() { return parentId; }
+    public void setParentId(String parentId) { this.parentId = parentId; }
 }

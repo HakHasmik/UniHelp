@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:text="Liked Universities"
         android:textColor="@color/black"
-        android:textSize="48sp"
+        android:textSize="45sp"
         android:gravity="center"
         android:textStyle="bold"
         android:layout_marginTop="29dp"

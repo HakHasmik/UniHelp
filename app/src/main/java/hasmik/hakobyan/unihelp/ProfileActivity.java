@@ -24,14 +24,10 @@ public class ProfileActivity extends AppCompatActivity {
         setContentView(R.layout.activity_profile);
         ImageView btnBack = findViewById(R.id.btn_back);
 
-        // Вешаем слушатель клика
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Закрываем текущую Activity
                 finish();
-
-                // Добавляем красивую анимацию ухода экрана (необязательно)
                 overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
             }
         });

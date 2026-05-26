@@ -20,25 +20,28 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
-import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class EducationFragment extends Fragment {
-    Spinner spinner_country, spinner_category;
+    Spinner spinner_country, spinner_category, spinner_match_sort;
     List<University> universityList;
     EducationAdapter adapter;
+    String selectedSort;
     private String selectedCountry = "Choose country";
     private String selectedCategory = "Choose category";
     FirebaseFirestore db = FirebaseFirestore.getInstance();
-    int percentTotal;
+
+    private Map<String, Integer> userResult1 = new HashMap<>();
+    private int userPercentTotal = 0;
+    private boolean userDataLoaded = false;
+    private boolean universitiesLoaded = false;
 
     public EducationFragment() {
-        // Required empty public constructor
     }
 
     @Override
@@ -48,13 +51,16 @@ public class EducationFragment extends Fragment {
 
         spinner_country = view.findViewById(R.id.spinner_country);
         spinner_category = view.findViewById(R.id.spinner_category);
+        spinner_match_sort = view.findViewById(R.id.spinner_match_sort);
         RecyclerView recyclerView = view.findViewById(R.id.rv_universities);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         universityList = new ArrayList<>();
         adapter = new EducationAdapter(universityList, getContext());
         recyclerView.setAdapter(adapter);
+
         loadAll();
         loadUserFavorites();
+
         spinner_country.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -66,6 +72,7 @@ public class EducationFragment extends Fragment {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+
         spinner_category.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -77,6 +84,7 @@ public class EducationFragment extends Fragment {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null) {
             DocumentReference docRef = FirebaseFirestore.getInstance()
@@ -85,7 +93,6 @@ public class EducationFragment extends Fragment {
             docRef.get().addOnSuccessListener(documentSnapshot -> {
                 if (documentSnapshot.exists()) {
 
-                    // 1. Handle Profession Results
                     Map<String, Integer> result1 = new HashMap<>();
                     if (documentSnapshot.contains("professionTestResults")) {
                         Map<String, Object> rawProfResults = (Map<String, Object>) documentSnapshot.get("professionTestResults");
@@ -99,9 +106,7 @@ public class EducationFragment extends Fragment {
                             }
                         }
                     }
-                    // If the field is missing, result1 is already an empty HashMap, so no crash!
 
-                    // 2. Handle Abroad Results
                     int percentTotal = 0;
                     if (documentSnapshot.contains("abroadTestResults")) {
                         Map<String, Object> rawAbroad = (Map<String, Object>) documentSnapshot.get("abroadTestResults");
@@ -116,26 +121,79 @@ public class EducationFragment extends Fragment {
                         }
                     }
 
-                    // 3. Handle Country
                     String userCountry = documentSnapshot.getString("userCountry");
-                    if (userCountry == null) userCountry = "Armenia";
 
-                    // 4. Update Adapter Safely
+                    this.userResult1 = result1;
+                    this.userPercentTotal = percentTotal;
+
                     if (adapter != null) {
                         adapter.setResult1(result1);
                         adapter.setPercentTotal(percentTotal);
                         adapter.setUserCountry(userCountry);
-                        adapter.notifyDataSetChanged();
                     }
 
+                    userDataLoaded = true;
+                    calculateMatchesAndSort();
                 }
             });
         }
+
+        spinner_match_sort.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                selectedSort = parent.getItemAtPosition(position).toString();
+                calculateMatchesAndSort();
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
         return view;
     }
 
-    private void loadAll() {
+    private void calculateMatchesAndSort() {
+        if (!userDataLoaded || !universitiesLoaded) return;
+        if (universityList == null || universityList.isEmpty()) return;
 
+        for (University university : universityList) {
+            if (university == null) continue;
+
+            int maxScore = -1;
+            if (university.getCategory() != null && userResult1 != null && !userResult1.isEmpty()) {
+                for (String category : university.getCategory()) {
+                    Integer score = userResult1.get(category);
+                    if (score != null && score > maxScore) {
+                        maxScore = score;
+                    }
+                }
+            }
+
+            double calculatedMatch;
+            if (userPercentTotal == 0) {
+                calculatedMatch = maxScore;
+            } else if (userPercentTotal < 50 && !university.getCountry().equals(adapter.userCountry)) {
+                calculatedMatch = maxScore * 0.7;
+            } else if (userPercentTotal > 50 && !university.getCountry().equals(adapter.userCountry)) {
+                calculatedMatch = maxScore * 1.2;
+            } else {
+                calculatedMatch = maxScore;
+            }
+
+            int finalMatch = (int) Math.max(0, Math.min(calculatedMatch, 100));
+            university.setMatch(finalMatch);
+
+            Log.d("MATCH_POINTS", university.getName() + " -> " + finalMatch + "%");
+        }
+
+        applyCurrentSort(universityList);
+
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+        }
+    }
+
+    private void loadAll() {
         db.collection("universities")
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
@@ -143,9 +201,10 @@ public class EducationFragment extends Fragment {
                         universityList.clear();
                         for (DocumentSnapshot document : queryDocumentSnapshots) {
                             University university = document.toObject(University.class);
-                            universityList.add(university);
+                            if (university != null) universityList.add(university);
                         }
-                        adapter.notifyDataSetChanged();
+                        universitiesLoaded = true;
+                        calculateMatchesAndSort();
                     }
                 })
                 .addOnFailureListener(e -> {
@@ -166,17 +225,13 @@ public class EducationFragment extends Fragment {
         Query query = db.collection("universities");
 
         if (isCountryValid && isCategoryValid) {
-            // Поиск: Страна И Категория (нужен индекс в Firebase!)
             query = query.whereEqualTo("country", selectedCountry)
                     .whereArrayContains("category", selectedCategory);
         } else if (isCountryValid) {
-            // Поиск: Только по Стране
             query = query.whereEqualTo("country", selectedCountry);
         } else if (isCategoryValid) {
-            // Поиск: Только по Категории
             query = query.whereArrayContains("category", selectedCategory);
         }
-        // Если ничего не выбрано (оба "Choose..."), загрузится всё через db.collection("universities")
 
         query.get().addOnSuccessListener(snapshots -> {
             universityList.clear();
@@ -186,10 +241,11 @@ public class EducationFragment extends Fragment {
                     if (university != null) universityList.add(university);
                 }
             }
-            adapter.notifyDataSetChanged();
+            universitiesLoaded = true;
+            calculateMatchesAndSort();
         }).addOnFailureListener(e -> {
-            Log.e("DB_ERROR", "Ошибка: " + e.getMessage());
-            Toast.makeText(getContext(), "Ошибка загрузки", Toast.LENGTH_SHORT).show();
+            Log.e("DB_ERROR", "Error: " + e.getMessage());
+            Toast.makeText(getContext(), "Error", Toast.LENGTH_SHORT).show();
         });
     }
 
@@ -204,16 +260,24 @@ public class EducationFragment extends Fragment {
                 .addOnSuccessListener(documentSnapshot -> {
                     if (documentSnapshot.exists()) {
                         List<String> favorites = (List<String>) documentSnapshot.get("favorites");
-
                         if (favorites != null) {
                             adapter.setFavoriteIds(favorites);
+                            calculateMatchesAndSort();
                         }
                     }
                 })
                 .addOnFailureListener(e -> {
-                    Log.e("Firestore", "Ошибка загрузки избранного", e);
+                    Log.e("Firestore", "Error", e);
                 });
     }
 
+    private void applyCurrentSort(List<University> universities) {
+        if (universities == null || universities.isEmpty() || selectedSort == null) return;
 
+        if ("Highest Match First".equals(selectedSort) || "Choose match".equals(selectedSort)) {
+            Collections.sort(universities, new SortByMatch());
+        } else if ("Lowest Match First".equals(selectedSort)) {
+            Collections.sort(universities, Collections.reverseOrder(new SortByMatch()));
+        }
+    }
 }

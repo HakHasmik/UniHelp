@@ -109,16 +109,12 @@ public class ForumActivity extends AppCompatActivity {
         ImageView checkButton = findViewById(R.id.check_button);
 
         likedContainer.setOnClickListener(v -> {
-            // Toggle your logic variable
             isLikedFilterActive = !isLikedFilterActive;
 
-            // Toggle the image source
             if (isLikedFilterActive) {
-                // ADD the checkmark
                 checkButton.setImageResource(R.drawable.check);
             } else {
                 checkButton.setImageDrawable(null);
-                // Reset background
             }
             fabMyPosts.setTextColor(ContextCompat.getColor(this, R.color.green));
             fabMyPosts.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.white));

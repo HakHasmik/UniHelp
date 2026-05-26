@@ -41,14 +41,12 @@ public class CommentsActivity extends AppCompatActivity {
     private TextView tvUserName, tvCategory, tvTimestamp, tvStoryText;
     private RecyclerView rvComments;
     private String postId;
-    private String selectedParentId = null; // Для хранения ID комментария, на который отвечаем
-
+    private String selectedParentId = null;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_comments);
 
-        // Инициализация View
         tvUserName = findViewById(R.id.tvUserName);
         tvCategory = findViewById(R.id.tvCategory);
         tvTimestamp = findViewById(R.id.tvTimestamp);
@@ -62,19 +60,16 @@ public class CommentsActivity extends AppCompatActivity {
         postId = getIntent().getStringExtra("POST_ID");
         commentList = new ArrayList<>();
 
-        // Настройка RecyclerView
         rvComments.setLayoutManager(new LinearLayoutManager(this));
-        // Инициализация адаптера с обработчиком клика на "Reply"
         commentsAdapter = new CommentsAdapter(commentList, postId, new CommentsAdapter.OnReplyClickListener() {
             @Override
             public void onReplyClick(Comment comment) {
-                // Если мы отвечаем на уже существующий ответ, родителем всё равно ставим главный коммент
                 selectedParentId = (comment.getParentId() == null) ? comment.getId() : comment.getParentId();
                 etComment.setTextColor(Color.BLUE);
                 etComment.setText("@" + comment.getUserName() + " ");
                 etComment.setTextColor(Color.BLACK);
 
-                etComment.setSelection(etComment.getText().length()); // Курсор в конец
+                etComment.setSelection(etComment.getText().length());
                 etComment.requestFocus();
             }
         });
@@ -113,14 +108,13 @@ public class CommentsActivity extends AppCompatActivity {
 
         Map<String, Boolean> emptyLikes = new HashMap<>();
 
-        // Создаем объект комментария с учетом parentId
         Comment newComment = new Comment(commentId, authorName, userText, currentTime, 0, emptyLikes, selectedParentId);
 
         if (commentId != null) {
             commentsRef.child(commentId).setValue(newComment)
                     .addOnSuccessListener(aVoid -> {
                         etComment.setText("");
-                        selectedParentId = null; // Сбрасываем состояние ответа после отправки
+                        selectedParentId = null;
                     })
                     .addOnFailureListener(e -> Toast.makeText(CommentsActivity.this, "Error sending", Toast.LENGTH_SHORT).show());
         }
@@ -143,19 +137,14 @@ public class CommentsActivity extends AppCompatActivity {
                     }
                 }
 
-                // Сортировка: Сначала главные (новые сверху), затем их ответы под ними
                 commentList.clear();
-
-                // 1. Создаем список только главных комментариев
                 List<Comment> mainComments = new ArrayList<>();
                 for (Comment c : allCommentsFromDb) {
                     if (c.getParentId() == null) mainComments.add(c);
                 }
 
-                // Опционально: новые посты сверху
                 Collections.reverse(mainComments);
 
-                // 2. Для каждого главного комментария ищем его ответы
                 for (Comment main : mainComments) {
                     commentList.add(main);
                     for (Comment potentialReply : allCommentsFromDb) {

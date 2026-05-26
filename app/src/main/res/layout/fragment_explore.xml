@@ -34,10 +34,10 @@
                 app:layout_constraintHeight_percent="0.35">
 
                 <FrameLayout
-                    android:layout_margin="12dp"
                     android:id="@+id/avatar"
                     android:layout_width="70dp"
                     android:layout_height="70dp"
+                    android:layout_margin="12dp"
                     android:background="@drawable/bg_circle"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
@@ -106,6 +106,33 @@
                 </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardTitleContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardMaxElevation="0dp"
+                android:layout_gravity="center_horizontal"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:strokeColor="#2E7D32"
+                app:strokeWidth="2dp">
+
+                <TextView
+                    android:gravity="center_horizontal"
+                    android:id="@+id/tvTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="21dp"
+                    android:text="Your Results"
+                    android:textColor="#2E7D32"
+                    android:textSize="25sp"
+                    android:textStyle="bold" />
+            </androidx.cardview.widget.CardView>
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -117,125 +144,71 @@
                 <!-- Card 1 -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/card1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="0dp"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="4dp"
-
-                    app:layout_constraintEnd_toStartOf="@+id/card2"
+                    app:layout_constraintEnd_toStartOf="@+id/card3"
                     app:layout_constraintHorizontal_weight="1"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:padding="40dp">
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="24dp">
 
-                        <ImageView
-                            android:id="@+id/img1"
-                            android:layout_width="80dp"
-                            android:layout_height="80dp"
-                            android:src="@drawable/unfinished"
-                            app:layout_constraintBottom_toTopOf="@id/text1"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
                             android:id="@+id/text1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Other"
-                            android:textSize="24sp"
+                            android:layout_marginTop="12dp"
+                            android:text="Education\nAbroad"
+                            android:textAlignment="center"
+                            android:textColor="#2E7D32"
+                            android:textSize="21sp"
+                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/img1" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
-                </androidx.cardview.widget.CardView>
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/card2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
-                    app:cardElevation="4dp"
-                    app:layout_constraintEnd_toStartOf="@+id/card3"
-                    app:layout_constraintHorizontal_weight="1"
-                    app:layout_constraintStart_toEndOf="@id/card1"
-                    app:layout_constraintTop_toTopOf="parent">
-
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        android:padding="40dp">
-
-                        <ImageView
-                            android:id="@+id/img2"
-                            android:layout_width="80dp"
-                            android:layout_height="80dp"
-                            android:src="@drawable/liked"
-                            app:layout_constraintBottom_toTopOf="@id/text2"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <TextView
-                            android:id="@+id/text2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Liked"
-                            android:textSize="24sp"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/img2" />
+                            app:layout_constraintStart_toStartOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/card3"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_margin="4dp"
-                    app:cardCornerRadius="12dp"
+                    android:layout_margin="8dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="4dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_weight="1"
-                    app:layout_constraintStart_toEndOf="@id/card2"
+                    app:layout_constraintStart_toEndOf="@id/card1"
                     app:layout_constraintTop_toTopOf="parent">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:padding="40dp">
+                        android:layout_height="wrap_content"
+                        android:padding="24dp">
 
-                        <ImageView
-                            android:id="@+id/img3"
-                            android:layout_width="80dp"
-                            android:layout_height="80dp"
-                            android:src="@drawable/account"
-                            app:layout_constraintBottom_toTopOf="@id/text3"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
                             android:id="@+id/text3"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Account"
-                            android:textSize="24sp"
+                            android:layout_marginTop="12dp"
+                            android:text="Interests &amp;\nAbilities"
+                            android:textAlignment="center"
+                            android:textColor="#2E7D32"
+                            android:textSize="21sp"
+                            android:textStyle="bold"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/img3" />
+                            app:layout_constraintStart_toStartOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </androidx.cardview.widget.CardView>
-
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>
 

@@ -24,7 +24,7 @@
         android:layout_marginTop="64dp"
         android:text="Recommended Universities"
         android:textColor="@color/white"
-        android:textSize="56sp"
+        android:textSize="46sp"
         android:textStyle="bold"
         android:letterSpacing="-0.01"
         app:layout_constraintEnd_toEndOf="parent"
@@ -67,7 +67,7 @@
                     android:layout_height="wrap_content"
                     android:text="SELECT COUNTRY"
                     android:textColor="@color/green"
-                    android:textSize="22sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     android:alpha="0.6"
                     android:layout_marginStart="8dp"
@@ -103,7 +103,7 @@
                     android:layout_height="wrap_content"
                     android:text="SELECT CATEGORY"
                     android:textColor="@color/green"
-                    android:textSize="22sp"
+                    android:textSize="18sp"
                     android:textStyle="bold"
                     android:alpha="0.6"
                     android:layout_marginStart="8dp"
@@ -118,9 +118,44 @@
                     android:spinnerMode="dropdown" />
             </LinearLayout>
 
+            <!-- Thick Vertical Divider 2 (Новый разделитель с твоими размерами) -->
+            <View
+                android:layout_width="2dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_vertical"
+                android:background="@color/light_gray" />
+
+            <!-- Match Score Selector (Новый блок, полностью повторяющий твои размеры) -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="SORT BY MATCH"
+                    android:textColor="@color/green"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:alpha="0.6"
+                    android:layout_marginStart="8dp"
+                    android:letterSpacing="0.1"/>
+
+                <Spinner
+                    android:gravity="bottom"
+                    android:entries="@array/by_match"
+                    android:id="@+id/spinner_match_sort"
+                    android:layout_width="match_parent"
+                    android:layout_height="72dp"
+                    android:backgroundTint="@color/green"
+                    android:spinnerMode="dropdown" />
+            </LinearLayout>
+
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
     <!-- Content List (With Tablet Breathing Room) -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_universities"

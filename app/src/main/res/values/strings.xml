@@ -128,4 +128,8 @@
         <item>Newest</item>
         <item>Oldest</item>
     </string-array>
+    <string-array name="by_match">
+        <item>Highest Match First</item>
+        <item>Lowest Match First</item>
+    </string-array>
 </resources>

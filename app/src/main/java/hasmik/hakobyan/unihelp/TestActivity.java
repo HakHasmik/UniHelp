@@ -56,5 +56,9 @@ public class TestActivity extends AppCompatActivity {
                     break;
             }
         }).attach();
+        if (getIntent() != null && getIntent().hasExtra("TARGET_TAB")) {
+            int targetTab = getIntent().getIntExtra("TARGET_TAB",0);
+            viewPager2.setCurrentItem(targetTab, false);
+        }
     }
 }

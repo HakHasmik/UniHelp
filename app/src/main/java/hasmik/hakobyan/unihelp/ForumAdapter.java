@@ -80,12 +80,10 @@ public class ForumAdapter extends RecyclerView.Adapter<ForumAdapter.ViewHolder> 
         int color = getCategoryColor(holder.itemView.getContext(), forumPost.category);
         holder.tvCategory.setTextColor(color);
 
-        // 5. Date Formatting
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault());
         holder.tvTimestamp.setText(sdf.format(new Date(forumPost.timestamp)));
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
         if (user != null) {
-            // 6. Delete Button Logic
             FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
             if (currentUser != null && forumPost.userName != null && forumPost.userName.equals(currentUser.getDisplayName())) {
                 holder.btnDelete.setVisibility(View.VISIBLE);
@@ -117,10 +115,8 @@ public class ForumAdapter extends RecyclerView.Adapter<ForumAdapter.ViewHolder> 
                     databaseReference.child(forumPost.id).child("likedBy").child(currentUser.getDisplayName()).setValue(true);
                 }
 
-                // Update UI (Convert int to String)
                 holder.tvLikeCount.setText(String.valueOf(forumPost.likeCount));
 
-                // Update Firebase
                 if (forumPost.id != null) {
                     databaseReference.child(forumPost.id).child("likeCount").setValue(forumPost.likeCount);
                 }

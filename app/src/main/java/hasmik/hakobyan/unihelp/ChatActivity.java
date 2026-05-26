@@ -118,12 +118,10 @@ public class ChatActivity extends AppCompatActivity {
                 "What are the pros and cons of studying abroad?"
         };
 
-        // Convert to list and shuffle
         List<String> questionList = Arrays.asList(allQuestions);
         Collections.shuffle(questionList);
 
-        // Pick the first 5 and add them as Chips
-        chipGroup.removeAllViews(); // Clear old questions
+        chipGroup.removeAllViews();
         for (int i = 0; i < 3; i++) {
             Chip chip = new Chip(this);
             chip.setText(questionList.get(i));
@@ -137,7 +135,6 @@ public class ChatActivity extends AppCompatActivity {
 
             chip.setChipStartPadding(paddingPx);
             chip.setChipEndPadding(paddingPx);
-            // When a user clicks a chip, it can be sent to the chat
             chip.setOnClickListener(v -> {
                 String selectedQuestion = chip.getText().toString();
                 Message newMessage = new Message(selectedQuestion, true);
@@ -152,7 +149,6 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void setupGemini() {
-        // 1. Системная инструкция
         Content systemInstruction = new Content.Builder()
                 .addText("You are the official AI Counselor for the 'UniHelp' app. " +
                         "Your mission is ONLY to assist students with career choices, " +
@@ -164,23 +160,19 @@ public class ChatActivity extends AppCompatActivity {
                         "Response for off-topic: 'I am here to help you with your future career " +
                         "and university choices. Please ask me something related to education!'").build();
 
-        // 2. Конфигурация (используем пустой билд, если не нужны спец. настройки)
         GenerationConfig config = new GenerationConfig.Builder()
                 .build();
 
-        // 3. ВАЖНО: Создаем пустой объект RequestOptions вместо null
-        // В некоторых версиях SDK это RequestOptions(null, null) или просто new RequestOptions()
-        RequestOptions requestOptions = new RequestOptions();
+           RequestOptions requestOptions = new RequestOptions();
 
-        // 4. Сборка модели (передаем созданный requestOptions вместо null)
         GenerativeModel baseModel = new GenerativeModel(
                 "gemini-3-flash-preview",
                 GEMINI_API_KEY,
                 config,
-                new ArrayList<>(), // Вместо null для safetySettings передаем пустой список
-                requestOptions,    // Теперь это не null!
-                null,              // tools
-                null,              // toolConfig
+                new ArrayList<>(),
+                requestOptions,
+                null,
+                null,
                 systemInstruction
         );
 
@@ -188,12 +180,10 @@ public class ChatActivity extends AppCompatActivity {
     }
 
     private void askGemini(String userText) {
-        // 1. Скрываем подсказки
         if (!messages.isEmpty()){
             suggestionsScroll.setVisibility(View.GONE);
         }
 
-        // 2. Добавляем временное сообщение "Typing..." в чат
         Message typingMessage = new Message("typing...", false);
         runOnUiThread(() -> {
             messages.add(typingMessage);
@@ -210,14 +200,12 @@ public class ChatActivity extends AppCompatActivity {
                 String botText = result.getText();
 
                 runOnUiThread(() -> {
-                    // 3. УДАЛЯЕМ сообщение с точками перед тем как показать ответ
                     int typingIndex = messages.indexOf(typingMessage);
                     if (typingIndex != -1) {
                         messages.remove(typingIndex);
                         chatAdapter.notifyItemRemoved(typingIndex);
                     }
 
-                    // 4. Добавляем настоящий ответ
                     messages.add(new Message(botText, false));
                     chatAdapter.notifyItemInserted(messages.size() - 1);
                     chatRecyclerView.scrollToPosition(messages.size() - 1);
@@ -227,7 +215,6 @@ public class ChatActivity extends AppCompatActivity {
             @Override
             public void onFailure(Throwable t) {
                 runOnUiThread(() -> {
-                    // Удаляем точки даже при ошибке
                     int typingIndex = messages.indexOf(typingMessage);
                     if (typingIndex != -1) {
                         messages.remove(typingIndex);

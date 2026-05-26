@@ -47,7 +47,6 @@ public class FavoritesFragment extends Fragment {
                 if (documentSnapshot.exists()) {
                     Log.d("FIREBASE_DEBUG", "Данные получены успешно");
 
-                    // 1. Обработка professionTestResults
                     Map<String, Object> rawProfResults = (Map<String, Object>) documentSnapshot.get("professionTestResults");
                     Map<String, Integer> result1 = new HashMap<>();
 
@@ -61,7 +60,6 @@ public class FavoritesFragment extends Fragment {
                         }
                     }
 
-                    // 2. Обработка abroadTestResults (из лога видим: {Social=13, ...})
                     Map<String, Object> rawAbroad = (Map<String, Object>) documentSnapshot.get("abroadTestResults");
                     int percentTotal = 0;
                     if (rawAbroad != null) {
@@ -71,14 +69,11 @@ public class FavoritesFragment extends Fragment {
                                 totalPoints += ((Long) val).intValue();
                             }
                         }
-                        // Считаем общий процент (делим на 75, как в твоем коде)
                         percentTotal = (int) Math.ceil((totalPoints / 75) * 100);
                     }
 
-                    // 3. Получаем страну
                     String userCountry = documentSnapshot.getString("userCountry");
 
-                    // 4. Передаем всё в адаптер
                     if (adapter != null) {
                         adapter.setResult1(result1);
                         adapter.setPercentTotal(percentTotal);

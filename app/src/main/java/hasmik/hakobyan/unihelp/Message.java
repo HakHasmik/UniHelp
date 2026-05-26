@@ -1,7 +1,7 @@
 package hasmik.hakobyan.unihelp;
 public class Message {
     private String text;
-    private boolean isUser; // true — если отправил человек, false — если бот
+    private boolean isUser;
 
     public Message(String text, boolean isUser) {
         this.text = text;

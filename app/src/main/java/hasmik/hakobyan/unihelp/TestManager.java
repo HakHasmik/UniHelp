@@ -22,10 +22,6 @@ public class TestManager {
     private static TreeMap<String, Integer> abroadCache = new TreeMap<>();
     private static String lastLoadedUid = "";
 
-    /**
-     * Checks if user changed or if we need to load data from local storage.
-     * Uses a Unique Preference file per UID to prevent data mixing.
-     */
     private static void checkUserSession(Context context) {
         String currentUid = FirebaseAuth.getInstance().getUid();
         if (currentUid == null) {
@@ -39,7 +35,6 @@ public class TestManager {
             Log.d("UNIHELP_DEBUG", "Loading data for user: " + currentUid);
             lastLoadedUid = currentUid;
             loadFromLocal(context, currentUid);
-            // Trigger a background sync from Firestore to keep local data fresh
             fetchLatestFromFirestore(currentUid);
         }
     }
@@ -77,8 +72,6 @@ public class TestManager {
     private static void loadFromLocal(Context context, String uid) {
         professionCache.clear();
         abroadCache.clear();
-
-        // Key fix: Use UID in the file name so users never share data
         SharedPreferences prefP = context.getSharedPreferences("prof_res_" + uid, Context.MODE_PRIVATE);
         for (Map.Entry<String, ?> entry : prefP.getAll().entrySet()) {
             if (entry.getValue() instanceof Integer) {

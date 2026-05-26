@@ -47,7 +47,6 @@ public class AccountFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_account, container, false);
         account_name = view.findViewById(R.id.name);
         account_email = view.findViewById(R.id.email);
@@ -74,8 +73,8 @@ public class AccountFragment extends Fragment {
         listView1 = view.findViewById(R.id.first_list);
         listView2 = view.findViewById(R.id.second_list);
         listView3 = view.findViewById(R.id.third_list);
-        String[] firstTextList = {"Profile ", "Choose Your Country ", "Account"};
-        int[] firstImageList = {R.drawable.user_black, R.drawable.location, R.drawable.account};
+        String[] firstTextList = {"Profile ", "Choose Your Country "};
+        int[] firstImageList = {R.drawable.user_black, R.drawable.location};
         String[] secondTextList = {"About app", "Version - 1.0"};
         int[] secondImageList = {R.drawable.info, R.drawable.version};
         String[] thirdTextList = {"Log out", "Delete Account"};
@@ -114,10 +113,6 @@ public class AccountFragment extends Fragment {
                         Intent i1 = new Intent(getContext(), ChooseCountryActivity.class);
                         startActivity(i1);
                         break;
-                    case 2: // Account
-                        Intent i = new Intent(getContext(), AccountActivity.class);
-                        startActivity(i);
-                        break;
 
                 }
             }
@@ -138,7 +133,6 @@ public class AccountFragment extends Fragment {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 switch (position) {
                     case 0:
-                        // 1. Выход из системы через Firebase
                         FirebaseAuth.getInstance().signOut();
                         Intent intent = new Intent(getContext(), LoginActivity.class);
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -153,7 +147,6 @@ public class AccountFragment extends Fragment {
 
                         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
-                        // 1. Создаем объект диалога через Builder, но НЕ вызываем .show() сразу
                         androidx.appcompat.app.AlertDialog dialog = new androidx.appcompat.app.AlertDialog.Builder(requireContext())
                                 .setTitle("Delete Account")
                                 .setMessage("Are you sure you want to delete your account? This action cannot be undone.")
@@ -161,7 +154,6 @@ public class AccountFragment extends Fragment {
                                     if (user != null) {
                                         user.delete().addOnCompleteListener(task -> {
                                             if (task.isSuccessful()) {
-                                                // Исправлена опечатка в Intent
                                                 Intent intent1 = new Intent(requireContext(), LoginActivity.class);
                                                 intent1.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                                 startActivity(intent1);

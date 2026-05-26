@@ -16,7 +16,7 @@
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/appBarLayout"
             android:layout_width="match_parent"
-            android:layout_height="400dp"
+            android:layout_height="410dp"
             android:background="@android:color/transparent">
 
             <com.google.android.material.appbar.CollapsingToolbarLayout
@@ -52,7 +52,7 @@
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginTop="-30dp"
+            android:layout_marginTop="10dp"
             app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
             <LinearLayout
@@ -68,7 +68,7 @@
                     android:layout_height="wrap_content"
                     android:text="Yerevan State University"
                     android:textColor="@color/green"
-                    android:textSize="34sp"
+                    android:textSize="26sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -86,7 +86,7 @@
                         android:layout_marginStart="6dp"
                         android:text="Yerevan, Armenia"
                         android:textColor="#757575"
-                        android:textSize="22sp" />
+                        android:textSize="16sp" />
                 </LinearLayout>
 
                 <View
@@ -100,7 +100,7 @@
                     android:layout_height="wrap_content"
                     android:text="About University"
                     android:textColor="@color/green"
-                    android:textSize="21sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -111,6 +111,17 @@
                     android:lineSpacingExtra="5dp"
                     android:text="Loading description from Firebase..."
                     android:textColor="#444444"
+                    android:textSize="16sp" />
+                <TextView
+                    android:id="@+id/link"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="5dp"
+                    android:linksClickable="true"
+                    android:textColorLink="@color/green"
+                    android:focusable="true"
+                    android:textColor="@color/black"
                     android:textSize="20sp" />
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
@@ -143,7 +154,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:textColor="@color/green"
-                            android:textSize="22sp"
+                            android:textSize="18sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -164,7 +175,7 @@
                     android:layout_marginTop="20dp"
                     android:text="Needed exams"
                     android:textColor="#757575"
-                    android:textSize="21sp"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.chip.ChipGroup

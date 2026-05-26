@@ -24,19 +24,11 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
-            <ImageView
-                android:id="@+id/save"
-                android:layout_gravity="center_vertical"
-                android:layout_width="match_parent"
-                android:layout_weight="5"
-                android:layout_height="match_parent"
-                app:layout_constraintRight_toLeftOf="@id/retake"
-                app:layout_constraintTop_toTopOf="parent" />
-            <ImageView
+             <ImageView
                 android:id="@+id/retake"
                 android:layout_gravity="center_vertical"
                 android:layout_width="match_parent"
-                android:layout_weight="5"
+                android:layout_weight="10"
                 android:layout_height="match_parent"
                 app:layout_constraintTop_toTopOf="parent" />
 

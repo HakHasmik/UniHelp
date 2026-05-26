@@ -92,12 +92,12 @@ public class AddPostActivity extends AppCompatActivity {
                 ForumPost newPost = new ForumPost(postId, author, content, category, timestamp, 0, emptyLikes);
 
                 if (postId != null) {
-                    btnPublish.setEnabled(false); // Prevent double-clicking
+                    btnPublish.setEnabled(false);
 
                     databaseReference.child(postId).setValue(newPost)
                             .addOnSuccessListener(aVoid -> {
                                 Toast.makeText(AddPostActivity.this, "Published!", Toast.LENGTH_SHORT).show();
-                                finish(); // Only close the activity once it is actually saved
+                                finish();
                             })
                             .addOnFailureListener(e -> {
                                 btnPublish.setEnabled(true);

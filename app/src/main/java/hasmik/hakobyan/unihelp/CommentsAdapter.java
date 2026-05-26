@@ -33,9 +33,9 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
     List<Comment> commentList;
     Context context;
     private String postId;
-    private OnReplyClickListener replyClickListener; // <--- ДОБАВЛЕНО
+    private OnReplyClickListener replyClickListener;
 
-    public interface OnReplyClickListener { // <--- ИНТЕРФЕЙС
+    public interface OnReplyClickListener {
         void onReplyClick(Comment comment);
     }
 
@@ -62,20 +62,19 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Comment comment = commentList.get(position);
 
-        // --- ЛОГИКА ОТСТУПА (ИНСТА-СТИЛЬ) ---
         ConstraintLayout.LayoutParams params = (ConstraintLayout.LayoutParams) holder.avatarContainer.getLayoutParams();
         float density = holder.itemView.getContext().getResources().getDisplayMetrics().density;
 
         if (comment.getParentId() != null) {
-            params.setMarginStart((int) (45 * density)); // Сдвигаем аватар вправо
-            params.width = (int) (45 * density); // Уменьшаем аватар
+            params.setMarginStart((int) (45 * density));
+            params.width = (int) (45 * density);
             params.height = (int) (45 * density);
             holder.tvViewReplies.setVisibility(View.GONE);
         } else {
             params.setMarginStart(0);
             params.width = (int) (70 * density);
             params.height = (int) (70 * density);
-            holder.tvViewReplies.setVisibility(View.GONE); // Пока скрываем кнопку "view", так как список плоский
+            holder.tvViewReplies.setVisibility(View.GONE);
         }
 
         holder.avatarContainer.setLayoutParams(params);
@@ -93,12 +92,10 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
             if (background != null) background.setTint(avatarColors[colorIndex]);
         }
 
-        // Reply Click
         holder.tvReplyAction.setOnClickListener(v -> {
             if (replyClickListener != null) replyClickListener.onReplyClick(comment);
         });
 
-        // Like Logic (ОСТАВЛЕНА БЕЗ ИЗМЕНЕНИЙ)
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         if (currentUser == null || comment.getId() == null) return;
         if (comment.getUserName() != null && comment.getUserName().equals(currentUser.getDisplayName())) {
@@ -171,21 +168,17 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
                 .getReference("comments")
                 .child(postId);
 
-        // 1. Delete the main comment
         ref.child(commentId).removeValue().addOnSuccessListener(aVoid -> {
 
-            // 2. Query for all replies that have this comment as their parent
             ref.orderByChild("parentId").equalTo(commentId)
                     .addListenerForSingleValueEvent(new ValueEventListener() {
                         @Override
                         public void onDataChange(@NonNull DataSnapshot snapshot) {
                             for (DataSnapshot ds : snapshot.getChildren()) {
-                                ds.getRef().removeValue(); // Delete each reply found
+                                ds.getRef().removeValue();
                             }
 
-                            // 3. Update the UI list
                             if (position != RecyclerView.NO_POSITION && position < commentList.size()) {
-                                // Logic to remove the parent and potentially visible replies from your list
                                 commentList.remove(position);
                                 notifyItemRemoved(position);
                                 Toast.makeText(holder.itemView.getContext(), "Deleted comment and replies", Toast.LENGTH_SHORT).show();
@@ -194,7 +187,6 @@ public class CommentsAdapter extends RecyclerView.Adapter<CommentsAdapter.ViewHo
 
                         @Override
                         public void onCancelled(@NonNull DatabaseError error) {
-                            // Handle error
                         }
                     });
 

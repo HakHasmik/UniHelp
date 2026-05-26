@@ -35,7 +35,6 @@ public class OtherTestsActivity extends AppCompatActivity {
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                // Закрываем текущую Activity
                 finish();
                 overridePendingTransition(android.R.anim.slide_in_left, android.R.anim.slide_out_right);
             }
@@ -118,8 +117,6 @@ public class OtherTestsActivity extends AppCompatActivity {
             backgroundRes = R.drawable.step4;
             message = "Future Professional: You are fully ready! Your goals are crystal clear, and your determination is at its peak. You have matched your passions with a concrete plan of action. There’s no more room for doubt—only for action. The world of opportunities is wide open for you, and you have everything you need to conquer it. Go forth and make your mark!";
         }
-
-        // Now apply both changes in one place
         step.setBackgroundResource(backgroundRes);
         tv_result_description.setText(message);
     }

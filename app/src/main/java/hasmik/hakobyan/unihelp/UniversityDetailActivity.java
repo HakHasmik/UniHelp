@@ -1,6 +1,9 @@
 package hasmik.hakobyan.unihelp;
 
 import android.os.Bundle;
+import android.text.Html;
+import android.text.method.LinkMovementMethod;
+import android.text.util.Linkify;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -23,6 +26,7 @@ public class UniversityDetailActivity extends AppCompatActivity {
     private TextView tvName, tvLocation, tvDescription, tvMatchPercentage, tvMatchReason;
     private ChipGroup examsChipGroup;
     private FirebaseFirestore db;
+    TextView textView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,18 +40,16 @@ public class UniversityDetailActivity extends AppCompatActivity {
         tvMatchPercentage = findViewById(R.id.tvMatchPercentage);
         tvMatchReason = findViewById(R.id.tvMatchReason);
         examsChipGroup = findViewById(R.id.examsChipGroup);
-
-        findViewById(R.id.toolbar).setOnClickListener(v->finish());
+        textView = findViewById(R.id.link);
+        findViewById(R.id.toolbar).setOnClickListener(v -> finish());
         String uniId = getIntent().getStringExtra("university_id");
-        if(getIntent().getStringExtra("match_percent")!=null){
+        if (getIntent().getStringExtra("match_percent") != null) {
             String matchPercentStr = getIntent().getStringExtra("match_percent");
             if (matchPercentStr != null) {
                 tvMatchPercentage.setText(matchPercentStr);
                 generateMatchReason(matchPercentStr);
             }
         }
-
-
 
         db = FirebaseFirestore.getInstance();
         if (uniId != null) {
@@ -62,7 +64,11 @@ public class UniversityDetailActivity extends AppCompatActivity {
                         String name = document.getString("name");
                         String country = document.getString("country");
                         String desc = document.getString("description");
-                        String imageUrl = document.getString("image_url");
+                        String imageUrl = document.getString("background_url");
+                        String url = document.getString("link");
+                        String htmlText = "<a href=\"" + url + "\">Visit Website</a>";
+                        textView.setText(Html.fromHtml(htmlText, Html.FROM_HTML_MODE_COMPACT));
+                        textView.setMovementMethod(LinkMovementMethod.getInstance());
                         tvName.setText(name);
                         tvLocation.setText(country);
                         tvDescription.setText(desc);

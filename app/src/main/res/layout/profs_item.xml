@@ -41,7 +41,7 @@
                 android:letterSpacing="0.02"
                 android:text="AI Specialist"
                 android:textColor="@color/green"
-                android:textSize="26sp"
+                android:textSize="24sp"
                 tools:text="Software Architect" />
 
             <TextView
@@ -53,7 +53,7 @@
                 android:lineSpacingMultiplier="1.2"
                 android:text="Designs and maintains complex software systems."
                 android:textColor="#2D3436"
-                android:textSize="21sp"
+                android:textSize="18sp"
                 tools:text="Responsible for designing, building, and implementing enterprise-level applications." />
 
         </LinearLayout>

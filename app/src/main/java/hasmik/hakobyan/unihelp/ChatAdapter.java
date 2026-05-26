@@ -15,7 +15,6 @@ import java.util.List;
 public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private List<Message> messageList;
 
-    // Константы для типов сообщений
     private static final int VIEW_TYPE_USER = 1;
     private static final int VIEW_TYPE_BOT = 2;
 
@@ -23,7 +22,6 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         this.messageList = messageList;
     }
 
-    // 1. Узнаем, кто отправил сообщение
     @Override
     public int getItemViewType(int position) {
         if (messageList.get(position).isUser()) {
@@ -63,23 +61,19 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         return messageList.size();
     }
 
-    // 2. Создаем два разных ViewHolder для разных ID
-
-    // Для синего сообщения пользователя
-    static class UserViewHolder extends RecyclerView.ViewHolder {
+     static class UserViewHolder extends RecyclerView.ViewHolder {
         TextView userText;
         UserViewHolder(View view) {
             super(view);
-            userText = view.findViewById(R.id.userMessageText); // ID из item_user_message.xml
+            userText = view.findViewById(R.id.userMessageText);
         }
     }
 
-    // Для зеленого сообщения бота
     static class BotViewHolder extends RecyclerView.ViewHolder {
         TextView botText;
         BotViewHolder(View view) {
             super(view);
-            botText = view.findViewById(R.id.botMessageText); // ID из item_bot_message.xml
+            botText = view.findViewById(R.id.botMessageText);
         }
     }
     public void addMessage(Message message) {

@@ -54,7 +54,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        setIntent(intent); // This updates the activity's intent
+        setIntent(intent);
         handleIntent(intent);
     }
     private void handleIntent(Intent intent) {
@@ -63,15 +63,13 @@ public class MainActivity extends AppCompatActivity {
             if ("education".equals(target)) {
 
                 NavOptions navOptions = new NavOptions.Builder()
-                        .setLaunchSingleTop(true) // Don't launch if already on top
-                        .setRestoreState(true)    // Restore state if it exists
+                        .setLaunchSingleTop(true)
+                        .setRestoreState(true)
                         .setPopUpTo(navController.getGraph().getStartDestinationId(), false, true) // Pop up to Home
                         .build();
 
-                // Use the ID that is in your Bottom Navigation Menu
                 navController.navigate(R.id.menu_Education, null, navOptions);
 
-                // Clean up the intent so it doesn't trigger again
                 intent.removeExtra("TARGET_FRAGMENT");
             }
         }
