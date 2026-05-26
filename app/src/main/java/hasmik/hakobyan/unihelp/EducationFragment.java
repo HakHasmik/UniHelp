@@ -153,7 +153,7 @@ public class EducationFragment extends Fragment {
     }
 
     private void calculateMatchesAndSort() {
-        if (!userDataLoaded || !universitiesLoaded) return;
+        if (!universitiesLoaded) return;
         if (universityList == null || universityList.isEmpty()) return;
 
         for (University university : universityList) {
